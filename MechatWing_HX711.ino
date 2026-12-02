@@ -59,10 +59,10 @@ void setup(){
 
   
   // Set your calibration factors here
-  scale1.set_scale(1000); // Set the calibration factor for load cell 1
-  scale2.set_scale(1000);
-  scale3.set_scale(1000);
-  scale4.set_scale(1000);
+  scale1.set_scale(100); // Set the calibration factor for load cell 1
+  scale2.set_scale(100);
+  scale3.set_scale(100);
+  scale4.set_scale(100);
   
 
   scale1.tare(); // Reset the scale to 0
@@ -107,20 +107,25 @@ void loop(){
 
 
   lcd.setCursor(0,1);
-
   lcd.print(make_str(str1, 10));
   
   lcd.setCursor(10,1);
   lcd.print(make_str(str2, 10));
   
 
-    lcd.setCursor(0,2);
+  lcd.setCursor(0,2);
   lcd.print(make_str(str3, 10));
 
-    lcd.setCursor(10,2);
+  lcd.setCursor(10,2);
   lcd.print(make_str(str4, 10));
 
   //delay(100); // Delay for 0.1 second before the next reading
+
+  //sensor calibration
+  // sensors: yI, yII, zI, zII
+  // force Y  distance  
+
+
 
 
 
