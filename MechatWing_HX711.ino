@@ -1,5 +1,7 @@
 // MechatWingHX711.ino
 // Mearuring 4 tensometers by HX711 module
+// Scale 200 is OK
+
 
 #include <HX711.h>
 #include <LiquidCrystal_I2C.h>
