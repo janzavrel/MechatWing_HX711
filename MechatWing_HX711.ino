@@ -27,6 +27,17 @@ const int LOADCELL2_SCK_PIN = 6;
 const int LOADCELL3_SCK_PIN = 6;
 const int LOADCELL4_SCK_PIN = 6;  
 
+//Tensometer constants
+const float KY1=-0.020891457;
+const float KY2=-0.022977337;
+const float KZ1=0.022378818;
+const float KZ2=0.024382629;
+const float delta=0.04;
+const float a1=0.015; //distance of the first tensometer from the base
+const float a2=0.055; //distance of the second tensometer from the base
+
+
+
 //LCD object
 LiquidCrystal_I2C lcd(0x27,20,4);  // set the LCD address to 0x27 for a 16 chars and 2 line display
 
@@ -126,11 +137,22 @@ void loop(){
   //sensor calibration
   // sensors: yI, yII, zI, zII
   // force Y  distance  
+  //real force
+  //F=(k1*MM1 - k2*MM2)/delta; 
+  //MM are measured values from sensors, k1, k2 are calibration constants, delta is distance between sensors
+  FY=(KY1*data1 - KY2*data2)/delta;
+  FZ=(KZ1*data3 - KZ2*data4)/delta;
+  xY=KY1*data1/FY + a1;
+  xZ=KZ1*data3/FZ + a1;
 
-
-
-
-
+  lcd.setCursor(0,3);
+  lcd.print("FY: ");
+  lcd.setCursor(4,3);
+  lcd.print(make_str(num2str(FY), 6));
+  lcd.setCursor(10,3);
+  lcd.print("FZ: ");  
+  lcd.setCursor(14,3);
+  lcd.print(make_str(num2str(FZ), 6));
 
 }
 
