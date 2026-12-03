@@ -36,6 +36,9 @@ const float delta=0.04;
 const float a1=0.015; //distance of the first tensometer from the base
 const float a2=0.055; //distance of the second tensometer from the base
 
+float FY, FZ; //forces in Y and Z directions
+float xY, xZ; //positions of the forces in Y and Z directions
+
 
 
 //LCD object
@@ -58,7 +61,7 @@ Both channels share the same excitation voltage (E+ and E-):
 
 void setup(){
 
-  Serial.begin(9600); // Start serial communication at 9600 baud rate
+  Serial.begin(115200); // Start serial communication at 9600 baud rate
 
   scale1.begin(LOADCELL1_DOUT_PIN, LOADCELL1_SCK_PIN); // Initialize the HX711 module for load cell 1
   scale2.begin(LOADCELL2_DOUT_PIN, LOADCELL2_SCK_PIN);
@@ -99,10 +102,10 @@ void loop(){
 
 
   //data1 = scale1.read();
-  data1 = scale1.get_units(1);
-  data2 = scale2.get_units(1);
-  data3 = scale3.get_units(1);
-  data4 = scale4.get_units(1);
+  data1 = scale1.get_units(5);
+  data2 = scale2.get_units(5);
+  data3 = scale3.get_units(5);
+  data4 = scale4.get_units(5);
 
   str1=num2str(data1);
   str2=num2str(data2);
@@ -116,7 +119,7 @@ void loop(){
   Serial.print(" Data 3: ");
   Serial.print(data3);
   Serial.print(" Data 4: ");
-  Serial.println(data4);
+  Serial.print(data4);
 
 
   lcd.setCursor(0,1);
@@ -146,14 +149,23 @@ void loop(){
   xZ=KZ1*data3/FZ + a1;
 
   lcd.setCursor(0,3);
-  lcd.print("FY: ");
-  lcd.setCursor(4,3);
-  lcd.print(make_str(num2str(FY), 6));
-  lcd.setCursor(10,3);
-  lcd.print("FZ: ");  
-  lcd.setCursor(14,3);
-  lcd.print(make_str(num2str(FZ), 6));
+  lcd.print("FY:");
+  lcd.setCursor(3,3);
+  lcd.print(make_str(num2str(FY), 7));
+  lcd.setCursor(9,3);
+  lcd.print("FZ:");  
+  lcd.setCursor(13,3);
+  lcd.print(make_str(num2str(FZ), 7));
+  Serial.print("  FY: ");
+  Serial.print(FY);   
+  Serial.print(" FZ: ");
+  Serial.print(FZ);
+  Serial.print("  lY: ");
+  Serial.print(xY);  
+  Serial.print(" lZ: ");
+  Serial.println(xZ);
 
+  //delay(200); // Delay for 0.2 second before the next reading
 }
 
 /*  ADDITIONAL FUNCTIONS */
