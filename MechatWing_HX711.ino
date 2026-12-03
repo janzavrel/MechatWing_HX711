@@ -59,10 +59,10 @@ void setup(){
 
   
   // Set your calibration factors here
-  scale1.set_scale(100); // Set the calibration factor for load cell 1
-  scale2.set_scale(100);
-  scale3.set_scale(100);
-  scale4.set_scale(100);
+  scale1.set_scale(200); // Set the calibration factor for load cell 1
+  scale2.set_scale(200);
+  scale3.set_scale(200);
+  scale4.set_scale(200);
   
 
   scale1.tare(); // Reset the scale to 0
